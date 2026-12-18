@@ -165,13 +165,15 @@ export const PlainEffectSchema = v.variant("type", [
     free: v.optional(v.boolean()),
     /**
      * For a `spell` choice with no `from`: which spells it offers, from every list unless `spellClass`
-     * says one. `spellLevel` is one level (the three cantrips of the Pact of the Tome are `0`),
+     * or `spellClasses` says which. `spellLevel` is one level (the three cantrips of the Pact of the Tome are `0`),
      * `spellUpTo` every level up to it, cantrips included (Magical Secrets), `ritual` only spells with
      * the ritual tag. At least one of `spellLevel` and `spellUpTo` makes the choice open.
      */
     spellLevel: v.optional(v.number()),
     spellUpTo: v.optional(v.number()),
     spellClass: v.optional(EntryIdSchema),
+    /** Like `spellClass`, for a choice from several lists or any combination of them (Magical Discoveries). */
+    spellClasses: v.optional(v.array(EntryIdSchema)),
     ritual: v.optional(v.boolean()),
     /** For a `spell` choice: what is picked can be cast as often as wanted without a slot (see `grantSpell`). */
     atWill: v.optional(v.boolean()),

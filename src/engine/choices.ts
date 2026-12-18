@@ -26,6 +26,8 @@ export interface PendingChoice {
   /** Ability bonus per pick, for `abilityBonus` choices. */
   value?: number;
   options: string[];
+  /** Languages the rules of the choice leave out that a DM may still allow: a pick among them applies. */
+  outside?: string[];
   /** A choice of spells to cast as rituals. */
   ritual?: boolean;
   /** A choice of spells that are among those the class's table says it knows. */
@@ -147,17 +149,17 @@ function optionsOf(
     (choice.spellLevel !== undefined || choice.spellUpTo !== undefined)
   ) {
     // A feature of a book names the 2014 class: a 2024 character picks from the 2024 one's list.
-    const spellClass =
-      choice.spellClass && ruleset === "srd52"
-        ? inEdition(choice.spellClass, ruleset, index)
-        : choice.spellClass;
+    const named = choice.spellClasses ?? (choice.spellClass ? [choice.spellClass] : []);
+    const lists = ruleset === "srd52" ? named.map((c) => inEdition(c, ruleset, index)) : named;
     const found = [...index.values()].filter((e) => {
       if (e.kind !== "spell" || !offered(e)) return false;
       const level = typeof e.data.level === "number" ? e.data.level : 0;
       if (choice.spellLevel !== undefined && level !== choice.spellLevel) return false;
       if (choice.spellUpTo !== undefined && level > choice.spellUpTo) return false;
       if (choice.ritual && e.data.ritual !== true) return false;
-      return !spellClass || onSpellList(e, spellClass, index, picks.includes(e.id));
+      return (
+        lists.length === 0 || lists.some((c) => onSpellList(e, c, index, picks.includes(e.id)))
+      );
     });
     const ids = new Set(found.map((e) => e.id));
     return found.filter((e) => picks.includes(e.id) || !repeatsSrd52Spell(e, ids)).map((e) => e.id);
@@ -174,12 +176,24 @@ function optionsOf(
               offered(e) &&
               !OUT_OF_REACH_LANGUAGES.has(String(e.data.type ?? "")),
           )
-          // The slug a grant of the language names: a second language of one name in a pack is
-          // numbered (`minotaur-2`), the proficiency is the name's.
-          .map((e) => (e.id.split("/")[1] ?? e.id).replace(/-\d+$/, "")),
+          .map(languageSlug),
       ),
     ];
   return choice.from;
+}
+
+/**
+ * The slug a grant of the language names: a second language of one name in a pack is numbered (`minotaur-2`), the
+ * proficiency is the name's.
+ */
+const languageSlug = (e: Entry): string => (e.id.split("/")[1] ?? e.id).replace(/-\d+$/, "");
+
+/** The languages of a 2024 character's tables that a choice does not list: rare and secret ones, never monsters'. */
+function outsideLanguages(index: PackIndex, listed: readonly string[], ruleset: string): string[] {
+  const out = [...index.values()]
+    .filter((e) => e.kind === "language" && e.data.type !== "monster" && offeredIn(e, ruleset))
+    .map(languageSlug);
+  return [...new Set(out)].filter((slug) => !listed.includes(slug));
 }
 
 /** The types of language that a choice "of your choice" does not offer (see `optionsOf`). */
@@ -307,7 +321,7 @@ function walkEffects(
     // A language of your choice is not one the character already speaks (the human's Common): those
     // are not offered, though a pick made before stays.
     const spoken =
-      choice.grants === "language" && choice.from.length === 0
+      choice.grants === "language" && (choice.from.length === 0 || ruleset === "srd52")
         ? new Set(
             effects.flatMap((e) =>
               e.type === "proficiency" && e.category === "language" ? [e.target] : [],
@@ -328,10 +342,15 @@ function walkEffects(
           (!skilled ||
             (skilled.proficient.has(bareSkill(o)) && !skilled.expert.has(bareSkill(o))))),
     );
+    const outside =
+      choice.grants === "language" && ruleset === "srd52"
+        ? outsideLanguages(index, all, ruleset).filter((o) => picks.includes(o) || !spoken?.has(o))
+        : [];
+    const allowed = [...options, ...outside];
     for (const picked of picks) {
       // An entry that was numbered differently when the pack was imported again (`charisma-2`
       // became `charisma-11`) is the one option of the choice with the same name.
-      const option = options.includes(picked) ? picked : renumbered(picked, options);
+      const option = allowed.includes(picked) ? picked : renumbered(picked, allowed);
       // An ability that an earlier increase took is left unpicked, without a warning: the
       // earlier one was changed to it after this one was made.
       if (!option && used?.has(picked)) continue;
@@ -351,6 +370,7 @@ function walkEffects(
       ...(choice.countsAsKnown && { countsAsKnown: true }),
       ...(addsCasting(choice, ruleset) && { addsCasting: true }),
       options,
+      ...(outside.length > 0 && { outside }),
       selected,
       remaining: choice.choose - selected.length,
     });
