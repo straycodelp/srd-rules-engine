@@ -1,0 +1,42 @@
+{
+  "name": "srd-rules-engine",
+  "private": true,
+  "version": "1.48.1",
+  "description": "A rules engine for fifth edition characters, in TypeScript, with SRD 5.2.1 data in English and Italian",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/straycodelp/srd-rules-engine.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./index.ts"
+    },
+    "./engine/*": {
+      "types": "./dist/src/engine/*.d.ts",
+      "default": "./src/engine/*.ts"
+    },
+    "./data/*": {
+      "types": "./dist/src/data/*.d.ts",
+      "default": "./src/data/*.ts"
+    },
+    "./srd52/*": "./data/srd52/*",
+    "./srd51/*": "./data/srd51/*",
+    "./locales/*": "./locales/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --testTimeout=30000",
+    "upstream": "node scripts/upstream.mjs"
+  },
+  "dependencies": {
+    "valibot": "1.5.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
