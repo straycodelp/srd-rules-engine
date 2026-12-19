@@ -1,4 +1,7 @@
-# SRD 5.1 data — generated, do not edit by hand
+# SRD 5.1 data
+
+This material is modified from the SRD: Heroquill converted it to structured data. The notice below is Heroquill's: the
+scripts it names are in [its repository](https://github.com/Mystikal91/heroquill).
 
 Regenerate with `npm run data:srd51` (source pinned in `scripts/srd51/source.json`).
 

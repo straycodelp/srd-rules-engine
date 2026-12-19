@@ -1,4 +1,8 @@
-# SRD 5.2.1 data (2024 rules) — generated, do not edit by hand
+# SRD 5.2.1 data (2024 rules)
+
+This material is modified from the SRD: Heroquill converted it to structured data, and this repository changed it as listed
+in [PATCHES.md](../../PATCHES.md). The notice below is Heroquill's: the scripts and documents it names are in
+[its repository](https://github.com/Mystikal91/heroquill).
 
 Regenerate with `npm run data:srd52` (source pinned in `scripts/srd52/source.json`, hand additions in
 `scripts/srd52/supplement/`). The texts in `locales/en/srd52/` are generated with it; the other languages come

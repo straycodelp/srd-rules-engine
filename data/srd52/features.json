@@ -575,6 +575,37 @@
     {
       "id": "srd52:feature/cleric-blessed-strikes",
       "kind": "feature",
+      "effects": [
+        {
+          "type": "choice",
+          "id": "option",
+          "choose": 1,
+          "grants": "trait",
+          "from": [
+            "srd52:feature/blessed-strikes-divine-strike",
+            "srd52:feature/blessed-strikes-potent-spellcasting"
+          ]
+        }
+      ],
+      "data": {
+        "class": "srd52:class/cleric",
+        "level": 7
+      }
+    },
+    {
+      "id": "srd52:feature/blessed-strikes-divine-strike",
+      "kind": "feature",
+      "parent": "srd52:feature/cleric-blessed-strikes",
+      "effects": [],
+      "data": {
+        "class": "srd52:class/cleric",
+        "level": 7
+      }
+    },
+    {
+      "id": "srd52:feature/blessed-strikes-potent-spellcasting",
+      "kind": "feature",
+      "parent": "srd52:feature/cleric-blessed-strikes",
       "effects": [],
       "data": {
         "class": "srd52:class/cleric",
@@ -734,6 +765,37 @@
     {
       "id": "srd52:feature/druid-elemental-fury",
       "kind": "feature",
+      "effects": [
+        {
+          "type": "choice",
+          "id": "option",
+          "choose": 1,
+          "grants": "trait",
+          "from": [
+            "srd52:feature/elemental-fury-potent-spellcasting",
+            "srd52:feature/elemental-fury-primal-strike"
+          ]
+        }
+      ],
+      "data": {
+        "class": "srd52:class/druid",
+        "level": 7
+      }
+    },
+    {
+      "id": "srd52:feature/elemental-fury-potent-spellcasting",
+      "kind": "feature",
+      "parent": "srd52:feature/druid-elemental-fury",
+      "effects": [],
+      "data": {
+        "class": "srd52:class/druid",
+        "level": 7
+      }
+    },
+    {
+      "id": "srd52:feature/elemental-fury-primal-strike",
+      "kind": "feature",
+      "parent": "srd52:feature/druid-elemental-fury",
       "effects": [],
       "data": {
         "class": "srd52:class/druid",
@@ -1516,9 +1578,34 @@
             "srd52:feat/archery",
             "srd52:feat/defense",
             "srd52:feat/great-weapon-fighting",
-            "srd52:feat/two-weapon-fighting"
+            "srd52:feat/two-weapon-fighting",
+            "srd52:feature/paladin-blessed-warrior"
           ],
           "featCategory": "fighting-style"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/paladin",
+        "level": 2
+      }
+    },
+    {
+      "id": "srd52:feature/paladin-blessed-warrior",
+      "kind": "feature",
+      "parent": "srd52:feature/paladin-fighting-style",
+      "effects": [
+        {
+          "type": "choice",
+          "id": "cantrips",
+          "choose": 2,
+          "grants": "spell",
+          "from": [],
+          "spellLevel": 0,
+          "spellClass": "srd52:class/cleric"
+        },
+        {
+          "type": "spellAbility",
+          "ability": "cha"
         }
       ],
       "data": {
@@ -1855,6 +1942,13 @@
             "stealth",
             "survival"
           ]
+        },
+        {
+          "type": "choice",
+          "id": "languages",
+          "choose": 2,
+          "grants": "language",
+          "from": []
         }
       ],
       "data": {
@@ -1875,9 +1969,34 @@
             "srd52:feat/archery",
             "srd52:feat/defense",
             "srd52:feat/great-weapon-fighting",
-            "srd52:feat/two-weapon-fighting"
+            "srd52:feat/two-weapon-fighting",
+            "srd52:feature/ranger-druidic-warrior"
           ],
           "featCategory": "fighting-style"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/ranger",
+        "level": 2
+      }
+    },
+    {
+      "id": "srd52:feature/ranger-druidic-warrior",
+      "kind": "feature",
+      "parent": "srd52:feature/ranger-fighting-style",
+      "effects": [
+        {
+          "type": "choice",
+          "id": "cantrips",
+          "choose": 2,
+          "grants": "spell",
+          "from": [],
+          "spellLevel": 0,
+          "spellClass": "srd52:class/druid"
+        },
+        {
+          "type": "spellAbility",
+          "ability": "wis"
         }
       ],
       "data": {
@@ -2165,7 +2284,20 @@
     {
       "id": "srd52:feature/rogue-thieves-cant",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "proficiency",
+          "category": "language",
+          "target": "thieves-cant"
+        },
+        {
+          "type": "choice",
+          "id": "language",
+          "choose": 1,
+          "grants": "language",
+          "from": []
+        }
+      ],
       "data": {
         "class": "srd52:class/rogue",
         "level": 1
@@ -2568,7 +2700,13 @@
       "id": "srd52:feature/metamagic-careful-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2578,7 +2716,13 @@
       "id": "srd52:feature/metamagic-distant-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2588,7 +2732,13 @@
       "id": "srd52:feature/metamagic-empowered-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2598,7 +2748,13 @@
       "id": "srd52:feature/metamagic-extended-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2608,7 +2764,13 @@
       "id": "srd52:feature/metamagic-heightened-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 2
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2618,7 +2780,13 @@
       "id": "srd52:feature/metamagic-quickened-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 2
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2628,7 +2796,13 @@
       "id": "srd52:feature/metamagic-seeking-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2638,7 +2812,13 @@
       "id": "srd52:feature/metamagic-subtle-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2648,7 +2828,13 @@
       "id": "srd52:feature/metamagic-transmuted-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -2658,7 +2844,13 @@
       "id": "srd52:feature/metamagic-twinned-spell",
       "kind": "feature",
       "parent": "srd52:feature/sorcerer-metamagic",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spends",
+          "pool": "sorceryPoints",
+          "cost": 1
+        }
+      ],
       "data": {
         "class": "srd52:class/sorcerer",
         "level": 2
@@ -3909,7 +4101,21 @@
     {
       "id": "srd52:feature/college-of-lore-magical-discoveries",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "choice",
+          "id": "spells",
+          "choose": 2,
+          "grants": "spell",
+          "from": [],
+          "spellUpTo": 9,
+          "spellClasses": [
+            "srd52:class/cleric",
+            "srd52:class/druid",
+            "srd52:class/wizard"
+          ]
+        }
+      ],
       "data": {
         "subclass": "srd52:subclass/college-of-lore",
         "level": 6
@@ -4352,6 +4558,37 @@
     {
       "id": "srd52:feature/hunter-hunters-prey",
       "kind": "feature",
+      "effects": [
+        {
+          "type": "choice",
+          "id": "option",
+          "choose": 1,
+          "grants": "trait",
+          "from": [
+            "srd52:feature/hunters-prey-colossus-slayer",
+            "srd52:feature/hunters-prey-horde-breaker"
+          ]
+        }
+      ],
+      "data": {
+        "subclass": "srd52:subclass/hunter",
+        "level": 3
+      }
+    },
+    {
+      "id": "srd52:feature/hunters-prey-colossus-slayer",
+      "kind": "feature",
+      "parent": "srd52:feature/hunter-hunters-prey",
+      "effects": [],
+      "data": {
+        "subclass": "srd52:subclass/hunter",
+        "level": 3
+      }
+    },
+    {
+      "id": "srd52:feature/hunters-prey-horde-breaker",
+      "kind": "feature",
+      "parent": "srd52:feature/hunter-hunters-prey",
       "effects": [],
       "data": {
         "subclass": "srd52:subclass/hunter",
@@ -4361,6 +4598,37 @@
     {
       "id": "srd52:feature/hunter-defensive-tactics",
       "kind": "feature",
+      "effects": [
+        {
+          "type": "choice",
+          "id": "option",
+          "choose": 1,
+          "grants": "trait",
+          "from": [
+            "srd52:feature/defensive-tactics-escape-the-horde",
+            "srd52:feature/defensive-tactics-multiattack-defense"
+          ]
+        }
+      ],
+      "data": {
+        "subclass": "srd52:subclass/hunter",
+        "level": 7
+      }
+    },
+    {
+      "id": "srd52:feature/defensive-tactics-escape-the-horde",
+      "kind": "feature",
+      "parent": "srd52:feature/hunter-defensive-tactics",
+      "effects": [],
+      "data": {
+        "subclass": "srd52:subclass/hunter",
+        "level": 7
+      }
+    },
+    {
+      "id": "srd52:feature/defensive-tactics-multiattack-defense",
+      "kind": "feature",
+      "parent": "srd52:feature/hunter-defensive-tactics",
       "effects": [],
       "data": {
         "subclass": "srd52:subclass/hunter",
@@ -4587,7 +4855,28 @@
     {
       "id": "srd52:feature/fiend-patron-fiendish-resilience",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "choice",
+          "id": "damage-type",
+          "choose": 1,
+          "grants": "trait",
+          "from": [
+            "srd52:trait/fiendish-resilience-acid",
+            "srd52:trait/fiendish-resilience-bludgeoning",
+            "srd52:trait/fiendish-resilience-cold",
+            "srd52:trait/fiendish-resilience-fire",
+            "srd52:trait/fiendish-resilience-lightning",
+            "srd52:trait/fiendish-resilience-necrotic",
+            "srd52:trait/fiendish-resilience-piercing",
+            "srd52:trait/fiendish-resilience-poison",
+            "srd52:trait/fiendish-resilience-psychic",
+            "srd52:trait/fiendish-resilience-radiant",
+            "srd52:trait/fiendish-resilience-slashing",
+            "srd52:trait/fiendish-resilience-thunder"
+          ]
+        }
+      ],
       "data": {
         "subclass": "srd52:subclass/fiend-patron",
         "level": 10

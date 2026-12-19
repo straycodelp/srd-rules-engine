@@ -125,5 +125,17 @@
   "primal-order-warden.name": "Warden",
   "primal-order-warden.desc": "Trained for battle, you gain proficiency with Martial weapons and training with Medium armor.",
   "primal-order-magician.name": "Magician",
-  "primal-order-magician.desc": "You know one extra cantrip from the Druid spell list. In addition, your mystical connection to nature gives you a bonus to your Intelligence (Arcana or Nature) checks. The bonus equals your Wisdom modifier (minimum bonus of +1)."
+  "primal-order-magician.desc": "You know one extra cantrip from the Druid spell list. In addition, your mystical connection to nature gives you a bonus to your Intelligence (Arcana or Nature) checks. The bonus equals your Wisdom modifier (minimum bonus of +1).",
+  "fiendish-resilience-acid.name": "Acid",
+  "fiendish-resilience-bludgeoning.name": "Bludgeoning",
+  "fiendish-resilience-cold.name": "Cold",
+  "fiendish-resilience-fire.name": "Fire",
+  "fiendish-resilience-lightning.name": "Lightning",
+  "fiendish-resilience-necrotic.name": "Necrotic",
+  "fiendish-resilience-piercing.name": "Piercing",
+  "fiendish-resilience-poison.name": "Poison",
+  "fiendish-resilience-psychic.name": "Psychic",
+  "fiendish-resilience-radiant.name": "Radiant",
+  "fiendish-resilience-slashing.name": "Slashing",
+  "fiendish-resilience-thunder.name": "Thunder"
 }

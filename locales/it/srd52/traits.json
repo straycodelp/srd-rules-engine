@@ -125,5 +125,17 @@
   "land-arid.name": "Terra arida",
   "land-polar.name": "Terra polare",
   "land-temperate.name": "Terra temperata",
-  "land-tropical.name": "Terra tropicale"
+  "land-tropical.name": "Terra tropicale",
+  "fiendish-resilience-acid.name": "Acido",
+  "fiendish-resilience-bludgeoning.name": "Contundente",
+  "fiendish-resilience-cold.name": "Freddo",
+  "fiendish-resilience-fire.name": "Fuoco",
+  "fiendish-resilience-lightning.name": "Fulmine",
+  "fiendish-resilience-necrotic.name": "Necrotico",
+  "fiendish-resilience-piercing.name": "Perforante",
+  "fiendish-resilience-poison.name": "Veleno",
+  "fiendish-resilience-psychic.name": "Psichico",
+  "fiendish-resilience-radiant.name": "Radioso",
+  "fiendish-resilience-slashing.name": "Tagliente",
+  "fiendish-resilience-thunder.name": "Tuono"
 }

@@ -964,6 +964,10 @@
                     "quantity": 1
                   },
                   {
+                    "category": "musical-instruments",
+                    "count": 1
+                  },
+                  {
                     "gold": 19
                   }
                 ]

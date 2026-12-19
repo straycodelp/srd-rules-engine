@@ -1782,6 +1782,174 @@
       "data": {
         "class": "srd52:class/druid"
       }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-acid",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "acid"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-bludgeoning",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "bludgeoning"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-cold",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "cold"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-fire",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "fire"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-lightning",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "lightning"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-necrotic",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "necrotic"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-piercing",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "piercing"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-poison",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "poison"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-psychic",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "psychic"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-radiant",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "radiant"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-slashing",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "slashing"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
+    },
+    {
+      "id": "srd52:trait/fiendish-resilience-thunder",
+      "kind": "trait",
+      "effects": [
+        {
+          "type": "defense",
+          "kind": "resistance",
+          "damage": "thunder"
+        }
+      ],
+      "data": {
+        "class": "srd52:class/warlock"
+      }
     }
   ]
 }
