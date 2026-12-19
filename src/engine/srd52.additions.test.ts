@@ -39,16 +39,27 @@ describe("a spell choice from several class lists", () => {
 });
 
 describe("languages the rules of a choice leave out", () => {
-  const key = "srd52:feature/rogue-thieves-cant/language";
+  const key = "srd52:rule/languages/standard";
 
   it("are listed apart, without those the character knows", () => {
     const pending = choice(make("rogue", 1), key);
     expect(pending?.options).toContain("elvish");
-    expect(pending?.outside).toEqual(["druidic"]);
+    expect(pending?.outside).toContain("druidic");
+    expect(pending?.outside).not.toContain("common");
+  });
+
+  it("are none where the SRD offers both language tables", () => {
+    const rogue = choice(make("rogue", 1), "srd52:feature/rogue-thieves-cant/language");
+    expect(rogue?.options).toEqual(expect.arrayContaining(["elvish", "infernal", "druidic"]));
+    expect(rogue?.options).not.toContain("common");
+    expect(rogue?.outside).toBeUndefined();
+    const ranger = choice(make("ranger", 2), "srd52:feature/ranger-deft-explorer/languages");
+    expect(ranger?.options).toEqual(expect.arrayContaining(["druidic", "thieves-cant"]));
+    expect(ranger?.outside).toBeUndefined();
   });
 
   it("apply when picked", () => {
-    const c = make("rogue", 1);
+    const c = make("fighter", 1);
     c.selections[key] = ["druidic"];
     expect(sheetOf(c).proficiencies.language).toContain("druidic");
   });

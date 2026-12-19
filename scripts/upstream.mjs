@@ -29,8 +29,6 @@ try {
   const head = git(dir, 'log', '-1', '--format=%h %cs');
   const { version } = JSON.parse(git(dir, 'show', 'HEAD:package.json'));
   git(dir, 'filter-repo', '--force', '--refs', 'main', ...PATHS.flatMap((path) => ['--path', path]));
-  // A fresh clone has the branch only on its remote.
-  if (!git(root, 'branch', '--list', 'upstream')) git(root, 'branch', '--no-track', 'upstream', 'origin/upstream');
   // Without a leading +, git refuses anything but a continuation of the history already here.
   git(root, 'fetch', '--quiet', '--no-tags', dir, 'main:upstream');
   const commits = git(root, 'log', '--no-merges', '--format=%h %cs %s', 'HEAD..upstream');

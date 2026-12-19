@@ -1948,7 +1948,27 @@
           "id": "languages",
           "choose": 2,
           "grants": "language",
-          "from": []
+          "from": [
+            "common",
+            "common-sign-language",
+            "draconic",
+            "dwarvish",
+            "elvish",
+            "giant",
+            "gnomish",
+            "goblin",
+            "halfling",
+            "orc",
+            "abyssal",
+            "celestial",
+            "deep-speech",
+            "druidic",
+            "infernal",
+            "primordial",
+            "sylvan",
+            "thieves-cant",
+            "undercommon"
+          ]
         }
       ],
       "data": {
@@ -2295,7 +2315,27 @@
           "id": "language",
           "choose": 1,
           "grants": "language",
-          "from": []
+          "from": [
+            "common",
+            "common-sign-language",
+            "draconic",
+            "dwarvish",
+            "elvish",
+            "giant",
+            "gnomish",
+            "goblin",
+            "halfling",
+            "orc",
+            "abyssal",
+            "celestial",
+            "deep-speech",
+            "druidic",
+            "infernal",
+            "primordial",
+            "sylvan",
+            "thieves-cant",
+            "undercommon"
+          ]
         }
       ],
       "data": {

@@ -150,13 +150,16 @@ for (const [damage, it] of Object.entries(DAMAGE)) {
 }
 setEffect(resilience, { type: 'choice', id: 'damage-type', choose: 1, grants: 'trait', from: Object.keys(DAMAGE).map((d) => id('trait', `fiendish-resilience-${d}`)) });
 
+// Both features below choose "from the language tables", the rare one included, where the secret languages are too.
+const tables = read('data/srd52/languages.json').entries.map((e) => e.id.split('/')[1]);
+
 // Thieves' Cant: the language itself and one other of the character's choice.
 const cant = entryOf(features, id('feature', 'rogue-thieves-cant'));
 setEffect(cant, { type: 'proficiency', category: 'language', target: 'thieves-cant' });
-setEffect(cant, { type: 'choice', id: 'language', choose: 1, grants: 'language', from: [] });
+setEffect(cant, { type: 'choice', id: 'language', choose: 1, grants: 'language', from: tables });
 
 // Deft Explorer: two languages, besides the expertise upstream already has.
-setEffect(entryOf(features, id('feature', 'ranger-deft-explorer')), { type: 'choice', id: 'languages', choose: 2, grants: 'language', from: [] });
+setEffect(entryOf(features, id('feature', 'ranger-deft-explorer')), { type: 'choice', id: 'languages', choose: 2, grants: 'language', from: tables });
 
 write('data/srd52/features.json', features);
 write('data/srd52/traits.json', traits);

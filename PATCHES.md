@@ -26,8 +26,8 @@ the second time. After an update: `node patches/srd52-choices.mjs`.
 | Fighting Style (Paladin 2, Ranger 2) | Blessed Warrior and Druidic Warrior offered beside the Fighting Style feats: two Cleric (Druid) cantrips, cast with Charisma (Wisdom) |
 | Magical Discoveries (Lore 6) | a choice of two spells from the Cleric, Druid and Wizard lists, cantrips included |
 | Fiendish Resilience (Fiend 10) | a choice of one damage type other than Force, each a trait that gives the resistance, as Elemental Affinity's are |
-| Thieves' Cant (Rogue 1) | the Thieves' Cant language, and a choice of one other language |
-| Deft Explorer (Ranger 2) | a choice of two languages, beside the expertise upstream already has |
+| Thieves' Cant (Rogue 1) | the Thieves' Cant language, and a choice of one other from both language tables, Druidic included |
+| Deft Explorer (Ranger 2) | a choice of two languages from both tables, beside the expertise upstream already has |
 
 Left as text: the extra damage of Divine Strike and Primal Strike (the damage type is picked on each hit, and
 `extraDamage` takes one), Potent Spellcasting (`spellDamage` cannot name a class's cantrips), and the level limit of
@@ -56,6 +56,3 @@ Sacred Flame and Shocking Grasp itself in 1.48.0.
 `src/engine/choices.ts`: a `language` choice of an `srd52` character lists in `outside` the languages its rules leave
 out (rare and secret ones, never monsters'), and a pick among them applies, so that an app can offer them as exceptions
 the DM may allow.
-
-Known limit: Thieves' Cant and Deft Explorer let the character choose from both language tables of the SRD. They offer the
-rare languages, but Druidic and Thieves' Cant still end up in `outside`.
