@@ -1,6 +1,6 @@
 # What changed since Heroquill
 
-Based on [Heroquill](https://github.com/Mystikal91/heroquill) 1.48.1, commit `ae25380fef5b562636be137d8fb7b4f914afdaf5`.
+Based on [Heroquill](https://github.com/Mystikal91/heroquill) 1.49.1, commit `7ea12cd1656971864b1bd5ef4777381d1a78d51c`.
 
 **Left out:** the app (interface, storage, relay, campaigns online, imports), the SRD texts in German, Spanish and French,
 and, from the tests that are run, three files that need the app (`vitest.config.ts`).
