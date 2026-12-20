@@ -141,23 +141,8 @@ describe("resolving the decisions", () => {
 });
 
 describe("a class of another book", () => {
-  const aurora = (id: string): Entry => ({ id, kind: "class", effects: [], data: {} });
-
-  it("takes the equipment written for its name, whichever edition it is", () => {
-    for (const id of ["personal:class/artificer", "personal:class/artificer-2"]) {
-      const artificer = startingOf(aurora(id));
-      expect(artificer.fixed.map((i) => i.item)).toContain("srd51:item/thieves-tools");
-      expect(artificer.choices).toHaveLength(2);
-      expect(artificer.wealth).toEqual({ dice: "5d4", multiplier: 10 });
-      for (const i of artificer.fixed) expect(srd51Index.has(i.item), i.item).toBe(true);
-      for (const choice of artificer.choices)
-        for (const option of choice.options)
-          for (const part of option.items)
-            if ("item" in part) expect(srd51Index.has(part.item), part.item).toBe(true);
-    }
-  });
-
-  it("has nothing for a class that is not written", () => {
-    expect(startingOf(aurora("personal:class/someone-else"))).toEqual({ fixed: [], choices: [] });
+  it("has nothing when its data says nothing", () => {
+    const other: Entry = { id: "personal:class/someone-else", kind: "class", effects: [], data: {} };
+    expect(startingOf(other)).toEqual({ fixed: [], choices: [] });
   });
 });

@@ -192,8 +192,8 @@ export function slotsCameBack(play: PlayState, mark: SlotMark): boolean {
   );
 }
 
-/** The classes with Ritual Casting in the 2014 rules (the Artificer is of Eberron and Tasha's). */
-const RITUAL_CLASSES = /\/(bard|cleric|druid|wizard|artificer)(-\d+)?$/;
+/** The classes with Ritual Casting in the 2014 rules. */
+const RITUAL_CLASSES = /\/(bard|cleric|druid|wizard)(-\d+)?$/;
 
 /** The spells a class has ready: known or prepared, and those its subclass always prepares. */
 const readySpells = (lists: SpellLists): string[] => [

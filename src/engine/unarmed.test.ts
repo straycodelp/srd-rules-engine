@@ -4,10 +4,11 @@ import { srd51Index } from "../test/srd51";
 import { type Character, createCharacter } from "./character";
 import { deriveSheet } from "./derive";
 
+/** A feat that hardens the fists: 1d4. */
 const brawler: Entry = {
-  id: "test:feat/tavern-brawler",
+  id: "test:feat/hard-fists",
   kind: "feat",
-  effects: [],
+  effects: [{ type: "unarmedStrike", dice: "1d4", damageType: "bludgeoning" }],
   data: { prerequisites: [], requirements: "" },
 };
 /** A feat that gives horns: a natural weapon of 1d6 piercing. */
@@ -63,7 +64,7 @@ describe("the unarmed strike", () => {
     expect(sheet.unarmed).toBeUndefined();
   });
 
-  it("is a d4 with the feat Tavern Brawler", () => {
+  it("is a d4 with a feat that says so", () => {
     const c = make("fighter", 1, { str: 16 });
     c.feats = [brawler.id];
     expect(unarmed(c)?.damage).toMatchObject({ dice: "1d4", bonus: 3 });
@@ -80,7 +81,7 @@ describe("a natural weapon", () => {
     });
   });
 
-  it("is there even with a weapon in hand, and beats Tavern Brawler's d4", () => {
+  it("is there even with a weapon in hand, and beats the d4 of a feat", () => {
     const c = armed(make("fighter", 1, { str: 16 }), "longsword");
     c.feats = [horns.id, brawler.id];
     expect(unarmed(c)?.damage).toMatchObject({ dice: "1d6", type: "piercing" });
@@ -108,7 +109,7 @@ describe("the unarmed strike of a monk", () => {
     expect([die(1), die(5), die(11), die(17)]).toEqual(["1d4", "1d6", "1d8", "1d10"]);
   });
 
-  it("keeps the martial arts die with Tavern Brawler", () => {
+  it("keeps the martial arts die with a feat that gives a smaller one", () => {
     const c = make("monk", 5, { dex: 14 });
     c.feats = [brawler.id];
     expect(unarmed(c)?.damage?.dice).toBe("1d6");

@@ -56,3 +56,17 @@ Sacred Flame and Shocking Grasp itself in 1.48.0.
 `src/engine/choices.ts`: a `language` choice of an `srd52` character lists in `outside` the languages its rules leave
 out (rare and secret ones, never monsters'), and a pick among them applies, so that an app can offer them as exceptions
 the DM may allow.
+
+## Rules that are not in the SRD
+
+Upstream writes in the code a few rules of books outside the SRD, recognised by the name of an entry. Here a pack that has
+them says so in its own data:
+
+| File | What is left to packs |
+|---|---|
+| `src/data/startingEquipment.ts` | the starting equipment of a class that the SRD does not have |
+| `src/data/originRules.ts` | the variants of the 2014 species and the customised origin; a 2024 background still replaces the increases of the species |
+| `src/engine/equipment.ts` | the die of an unarmed strike given by a feat: the `unarmedStrike` effect |
+| `src/engine/casting.ts`, `src/engine/suggest.ts` | a class the SRD does not have, in the 2014 ritual casters and in the suggested order of the abilities |
+
+The tests of these files use made-up entries.

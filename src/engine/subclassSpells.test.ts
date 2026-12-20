@@ -58,18 +58,12 @@ describe("spells that subclasses always prepare", () => {
   });
 });
 
-/** The Eldritch Knight's tables, as a subclass of the fighter that casts from the wizard list. */
+/** A subclass of the fighter that casts from the wizard list, with made-up tables. */
 function knight(): Entry {
   const slots: Record<number, number[]> = {
     3: [2],
-    4: [3],
     7: [4, 2],
-    10: [4, 3],
-    13: [4, 3, 2],
-    16: [4, 3, 3],
-    19: [4, 3, 3, 1],
   };
-  const known = [3, 4, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 13];
   const levels = Array.from({ length: 18 }, (_, i) => {
     const level = i + 3;
     const at = Object.keys(slots)
@@ -80,13 +74,13 @@ function knight(): Entry {
     return {
       level,
       features: [],
-      cantripsKnown: level >= 10 ? 3 : 2,
-      spellsKnown: known[i] ?? 13,
+      cantripsKnown: 2,
+      spellsKnown: level < 7 ? 3 : 5,
       spellSlots: row,
     };
   });
   return {
-    id: "test:subclass/eldritch-knight",
+    id: "test:subclass/spell-knight",
     kind: "subclass",
     parent: "srd51:class/fighter",
     effects: [],
@@ -104,8 +98,8 @@ function knight(): Entry {
 }
 
 describe("a subclass that gives spellcasting", () => {
-  const index = new Map([...srd51Index, ["test:subclass/eldritch-knight", knight()]]);
-  const sub = "test:subclass/eldritch-knight";
+  const index = new Map([...srd51Index, ["test:subclass/spell-knight", knight()]]);
+  const sub = "test:subclass/spell-knight";
 
   it("casts from the other class's list, with its own tables", () => {
     const sheet = deriveSheet(make("fighter", 3, sub), index);

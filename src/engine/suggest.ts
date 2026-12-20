@@ -10,7 +10,6 @@ import type { PendingChoice } from "./choices";
 
 /** The abilities in the order a class usually wants them, by the slug of the class (the 2014 classes). */
 export const CLASS_PRIORITY: Record<string, readonly Ability[]> = {
-  artificer: ["int", "con", "dex", "wis", "cha", "str"],
   barbarian: ["str", "con", "dex", "wis", "cha", "int"],
   bard: ["cha", "dex", "con", "wis", "int", "str"],
   cleric: ["wis", "con", "str", "dex", "int", "cha"],

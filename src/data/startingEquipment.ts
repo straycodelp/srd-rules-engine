@@ -58,47 +58,15 @@ export interface Starting {
   wealth?: StartingWealth;
 }
 
-/**
- * Classes of other books that the SRD does not have, written once here because Aurora describes
- * their equipment only in prose. Keyed by the slug of the class (the Artificer of Tasha's and the
- * one of Eberron share their equipment); the items are the SRD's.
- */
-const OVERLAYS: Record<string, Starting> = {
-  artificer: {
-    fixed: [
-      { item: "srd51:item/crossbow-light", quantity: 1 },
-      { item: "srd51:item/crossbow-bolt", quantity: 20 },
-      { item: "srd51:item/thieves-tools", quantity: 1 },
-      { item: "srd51:item/dungeoneers-pack", quantity: 1 },
-    ],
-    choices: [
-      { options: [{ items: [{ category: "simple-weapons", count: 2 }] }] },
-      {
-        options: [
-          { items: [{ item: "srd51:item/studded-leather-armor", quantity: 1 }] },
-          { items: [{ item: "srd51:item/scale-mail", quantity: 1 }] },
-        ],
-      },
-    ],
-    wealth: { dice: "5d4", multiplier: 10 },
-  },
-};
-
-/** The slug of an entry's id, without the number that tells apart two entries of the same name. */
-const slugOf = (id: string) => (id.split("/")[1] ?? "").replace(/-\d+$/, "");
-
-/** The starting equipment of a class or background: its own data, or what is written here for its name. */
+/** The starting equipment of a class or background: what its own data says. */
 export function startingOf(entry: Entry | undefined): Starting {
   if (!entry) return { fixed: [], choices: [] };
-  const own = {
+  const wealth = startingWealthOf(entry);
+  return {
     fixed: ((entry.data as { startingEquipment?: unknown }).startingEquipment ?? []) as Starting["fixed"],
     choices: startingChoicesOf(entry),
-    wealth: startingWealthOf(entry),
+    ...(wealth && { wealth }),
   };
-  const overlay = entry.kind === "class" ? OVERLAYS[slugOf(entry.id)] : undefined;
-  if (overlay && !entry.id.startsWith("srd51:") && own.fixed.length === 0 && own.choices.length === 0)
-    return overlay;
-  return { fixed: own.fixed, choices: own.choices, ...(own.wealth && { wealth: own.wealth }) };
 }
 
 /** The starting equipment choices of a class or background, or none. */

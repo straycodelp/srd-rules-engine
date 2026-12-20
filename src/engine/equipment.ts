@@ -522,8 +522,6 @@ function withMartialArts(damage: DamageResultLike, die: string): DamageResultLik
 }
 type DamageResultLike = { dice: string; type: string };
 
-/** The feat Tavern Brawler, by the name of its id (it is not in the SRD: an imported or homebrew pack has it). */
-const TAVERN_BRAWLER = /\/tavern-brawler(-\d+)?$/;
 /** The feature that is Sacred Weapon: the 2014 Channel Divinity option or the 2024 Oath of Devotion feature. */
 export const SACRED_WEAPON = /\/(channel-divinity|oath-of-devotion)-sacred-weapon$/;
 /** The monk feature that makes unarmed strikes count as magic. */
@@ -532,7 +530,7 @@ const KI_EMPOWERED = /\/ki-empowered-strikes$/;
 /**
  * The unarmed strike: Strength (a monk takes Dexterity when it is better), the proficiency bonus,
  * and 1 + the modifier of bludgeoning damage. The monk's martial arts die takes the place of the 1,
- * and a d4 does for the feat Tavern Brawler. A monk can make it as a bonus action as well. None of this
+ * as does the die of an `unarmedStrike` effect. A monk can make it as a bonus action as well. None of this
  * in armor or with a shield.
  */
 function deriveUnarmed(ctx: Context, armor: ArmorState): AttackResult {
@@ -541,14 +539,12 @@ function deriveUnarmed(ctx: Context, armor: ArmorState): AttackResult {
   const monk = martialArts !== undefined;
   const ability: Ability = monk && abilities.dex.modifier > abilities.str.modifier ? "dex" : "str";
   const modifier = abilities[ability].modifier;
-  const brawler = ctx.featIds.some((id) => TAVERN_BRAWLER.test(id));
-  // Dice that can stand in for the 1, the biggest wins: martial arts, a natural weapon, Tavern Brawler.
+  // Dice that can stand in for the 1, the biggest wins: martial arts, a natural weapon.
   const dice = [
     ...(martialArts ? [{ dice: martialArts, type: "bludgeoning" }] : []),
     ...ctx.sourced.flatMap(({ effect }) =>
       effect.type === "unarmedStrike" ? [{ dice: effect.dice, type: effect.damageType }] : [],
     ),
-    ...(brawler ? [{ dice: "1d4", type: "bludgeoning" }] : []),
   ];
   const best = dice.reduce<DamageResultLike | undefined>(
     (top, d) => (!top || averageOf(d.dice) > averageOf(top.dice) ? d : top),
