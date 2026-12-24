@@ -17,6 +17,6 @@ The structured data is derived from a fork of [5e-bits/5e-srd-api](https://githu
 
 `scripts/srd52/supplement/mounts-and-vehicles.json` holds what that source lacks and the book has: mounts and other
 animals, drawn vehicles, saddles, feed and the waterborne and air vehicles. The names, prices and weights come from
-the SRD 5.2 data of [open5e](https://github.com/open5e/open5e-api) and were each checked against the tables of the
+the SRD 5.2 data of [open5e](https://github.com/open5e/open5e-api) ([its licence](../../licenses/open5e.txt)) and were each checked against the tables of the
 SRD 5.2.1 (kilograms to pounds); the carrying capacities and the columns of the table of ships come from the
 book's tables. They carry no description, because the book has none for them.

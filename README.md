@@ -55,4 +55,5 @@ commits. What has changed since is in [PATCHES.md](PATCHES.md).
 
 Code: [MIT](LICENSE). SRD data and texts: CC BY 4.0, see the notices for [5.2.1](data/srd52/NOTICE.md) and
 [5.1](data/srd51/NOTICE.md). Licence of 5e-database, which the data derives from:
-[licenses/5e-database.txt](licenses/5e-database.txt). Not affiliated with Wizards of the Coast.
+[licenses/5e-database.txt](licenses/5e-database.txt); of open5e, the source of the names, prices and weights of mounts and
+vehicles: [licenses/open5e.txt](licenses/open5e.txt). Not affiliated with Wizards of the Coast.

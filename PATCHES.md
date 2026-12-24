@@ -6,7 +6,7 @@ Based on [Heroquill](https://github.com/Mystikal91/heroquill) 1.49.1, commit `7e
 and, from the tests that are run, three files that need the app (`vitest.config.ts`).
 
 **Added:** what makes it a package (`index.ts`, `globals.d.ts`, the configuration), tests for the changes below, and the
-licence of 5e-database.
+licences of 5e-database and of open5e.
 
 **Changed:** the sections below. The scripts in `patches/` write the changes to the SRD data; each can be run again and
 changes nothing the second time.
